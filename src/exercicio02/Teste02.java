@@ -16,7 +16,35 @@ public class Teste02 {
         turmaED.add(new Alunos(20, "Antonela", "Engenharia"));
         turmaED.add(new Alunos(30, "Marcus", "SI"));
 
-        turmaBD.forEach(alunos -> System.out.println(alunos));
+        //turmaBD.forEach(alunos -> System.out.println(alunos));
+
+        // Lista de todos os alunos matrículados
+        System.out.println("--- Lista de todos os alunos que estão matrículados: ---");
+
+        Set<Alunos> uniao = new HashSet<>(turmaBD);
+
+        uniao.addAll(turmaED);
+        uniao.forEach(alunos -> System.out.println(alunos));
+
+        System.out.println("");
+
+        // Listagem de todos os alunos que fazem as duas disciplinas
+        System.out.println("--- Lista dos alunos que estão matrículados em BD e ED: ---");
+
+        Set<Alunos> nasDuas = new HashSet<>(turmaBD);
+
+        nasDuas.retainAll(turmaED);
+        nasDuas.forEach(alunos -> System.out.println(alunos));
+
+        System.out.println("");
+
+        // Listagem dos alunos matrículados apenas em banco de dados
+        System.out.println("--- Lista dos alunos que estão matrículados apenas em BD: ---");
+
+        Set<Alunos> apenasBD = new HashSet<>(turmaBD);
+
+        apenasBD.removeAll(turmaED);
+        apenasBD.forEach(alunos -> System.out.println(alunos));
 
     }// main
 

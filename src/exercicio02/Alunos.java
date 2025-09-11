@@ -16,11 +16,9 @@ public class Alunos {
 
     @Override
     public String toString() {
-        return "Alunos{" +
-                "rm=" + rm +
-                ", nome='" + nome + '\'' +
-                ", curso='" + curso + '\'' +
-                '}';
+
+        return (String.format("RM: %d | Nome: %s | Curso: %s", rm, nome, curso));
+
     }
 
     @Override
